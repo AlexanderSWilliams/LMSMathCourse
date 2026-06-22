@@ -1,0 +1,701 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{Warsaw}
+\usecolortheme{seahorse}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\title{Why Do Math and What Is Mathematical Reasoning?}
+\author{}
+\date{}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\newcommand{\bigquestion}[1]{%
+  \vfill
+  \begin{center}
+    {\LARGE\bfseries #1}
+  \end{center}
+  \vfill
+}
+
+\newcommand{\salarybar}[1]{%
+  \pgfmathsetlengthmacro{\barwidth}{(#1/172250)*3.2cm}%
+  \textcolor{structure.fg}{\rule{\barwidth}{1.35ex}}%
+}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Q1
+\begin{frame}[t]{Q1}
+\only<1>{%
+\begin{block}{\Large{Can computers already solve every math problem I will encounter in high school?}}
+\large{Any guesses?}
+\end{block}}
+\only<2>{%
+\begin{block}{\Large{Can computers already solve every math problem I will encounter in high school?}}
+\large{Yes.}
+\end{block}}
+\only<3->{%
+\begin{block}{\Large{Can computers already solve every math problem I will encounter in high school?}}
+\large{Yes. But...}
+\end{block}}
+\only<4->{%
+\begin{block}{\Large{Learning math is still valuable}}
+\large{Mathematics is a language for expressing and communicating precise thoughts.
+
+\medskip
+If you do not know the language, you will not know what to ask, how to interpret mathematical results, or how to determine if the results are relevant and reliable.}
+\end{block}}
+\end{frame}
+
+% Q2
+\begin{frame}[t]{Q2}
+\only<1>{%
+\begin{block}{\Large{Doing math in my head is hard and I have not enjoyed math that much so far. Does that mean I am not good at math or should just focus on other topics?}}
+\large{Thoughts?}
+\end{block}}
+\only<2->{%
+\begin{block}{\Large{Doing math in my head is hard and I have not enjoyed math that much so far. Does that mean I am not good at math or should just focus on other topics?}}
+\large{No.}
+\end{block}
+\begin{block}{Mathematical strength includes}
+Patience, curiosity, precision, pattern recognition, creativity, and the willingness to revise your thinking when something does not work.
+\end{block}}
+\only<3>{
+Math courses transistion from focusing on repetitive calculations to mathematical concepts and how to apply them.}
+\end{frame}
+
+
+% Q3
+\begin{frame}[t]{Q3}
+\only<1>{%
+\begin{block}{\Large{If I study math, will I learn facts that I might not directly use very often?}}
+\large{Thoughts?}
+\end{block}}
+\only<2>{%
+\begin{block}{\Large{If I study math, will I learn facts that I might not directly use very often?}}
+\large{Yes.}
+\end{block}}
+\only<3>{%
+\begin{block}{\Large{If I study math, will I learn facts that I might not directly use very often?}}
+\large{Yes. But...}
+\end{block}}
+\only<4->{%
+\begin{center}
+{\small Math-heavy occupations: median U.S. salary in 2025}
+\end{center}
+\vspace{-0.3em}
+\begin{center}
+\resizebox{!}{0.64\textheight}{%
+\begin{tikzpicture}[x=1cm,y=0.30cm,font=\tiny]
+  \node[anchor=east,font=\tiny\bfseries] at (5.6,19.2) {Occupation};
+  \node[anchor=west,font=\tiny\bfseries] at (5.75,19.2) {Relative salary};
+  \node[anchor=west,font=\tiny\bfseries] at (10.3,19.2) {Median};
+  \draw[structure.fg!45] (5.75,18.8) -- (10.1,18.8);
+  \node[anchor=east] at (5.6,18) {Physicists};
+  \draw[fill=structure.fg!72,draw=none] (5.75,17.90) rectangle (10.056,18.10);
+  \node[anchor=west] at (10.156,18) {\$172,250};
+  \node[anchor=east] at (5.6,17) {Computer Hardware Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,16.90) rectangle (9.793,17.10);
+  \node[anchor=west] at (9.893,17) {\$161,740};
+  \node[anchor=east] at (5.6,16) {Petroleum Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,15.90) rectangle (9.423,16.10);
+  \node[anchor=west] at (9.523,16) {\$146,910};
+  \node[anchor=east] at (5.6,15) {Aerospace Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,14.90) rectangle (9.124,15.10);
+  \node[anchor=west] at (9.224,15) {\$134,960};
+  \node[anchor=east] at (5.6,14) {Nuclear Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,13.90) rectangle (9.099,14.10);
+  \node[anchor=west] at (9.199,14) {\$133,970};
+  \node[anchor=east] at (5.6,13) {Actuaries};
+  \draw[fill=structure.fg!72,draw=none] (5.75,12.90) rectangle (9.000,13.10);
+  \node[anchor=west] at (9.100,13) {\$130,000};
+  \node[anchor=east] at (5.6,11) {Mathematicians};
+  \draw[fill=structure.fg!72,draw=none] (5.75,10.90) rectangle (8.918,11.10);
+  \node[anchor=west] at (9.018,11) {\$126,710};  
+  \node[anchor=east] at (5.6,12) {Chemical Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,11.90) rectangle (8.876,12.10);
+  \node[anchor=west] at (8.976,12) {\$125,040};
+  \node[anchor=east] at (5.6,10) {Engineers, All Other};
+  \draw[fill=structure.fg!72,draw=none] (5.75,9.90) rectangle (8.823,10.10);
+  \node[anchor=west] at (8.923,10) {\$122,930};
+  \node[anchor=east] at (5.6,9) {Electrical Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,8.90) rectangle (8.766,9.10);
+  \node[anchor=west] at (8.866,9) {\$120,630};
+  \node[anchor=east] at (5.6,8) {Data Scientists};
+  \draw[fill=structure.fg!72,draw=none] (5.75,7.90) rectangle (8.756,8.10);
+  \node[anchor=west] at (8.856,8) {\$120,230};
+  \node[anchor=east] at (5.6,7) {Financial Risk Specialists};
+  \draw[fill=structure.fg!72,draw=none] (5.75,6.90) rectangle (8.683,7.10);
+  \node[anchor=west] at (8.783,7) {\$117,330};
+  \node[anchor=east] at (5.6,6) {Mathematical Science Occupations};
+  \draw[fill=structure.fg!72,draw=none] (5.75,5.90) rectangle (8.439,6.10);
+  \node[anchor=west] at (8.539,6) {\$107,570};
+  \node[anchor=east] at (5.6,5) {Statisticians};
+  \draw[fill=structure.fg!72,draw=none] (5.75,4.90) rectangle (8.391,5.10);
+  \node[anchor=west] at (8.491,5) {\$105,650};
+  \node[anchor=east] at (5.6,4) {Mechanical Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,3.90) rectangle (8.353,4.10);
+  \node[anchor=west] at (8.453,4) {\$104,110};
+  \node[anchor=east] at (5.6,3) {Financial and Investment Analysts};
+  \draw[fill=structure.fg!72,draw=none] (5.75,2.90) rectangle (8.317,3.10);
+  \node[anchor=west] at (8.417,3) {\$102,670};
+  \node[anchor=east] at (5.6,2) {Industrial Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,1.90) rectangle (8.311,2.10);
+  \node[anchor=west] at (8.411,2) {\$102,440};
+  \node[anchor=east] at (5.6,1) {Civil Engineers};
+  \draw[fill=structure.fg!72,draw=none] (5.75,0.90) rectangle (8.271,1.10);
+  \node[anchor=west] at (8.371,1) {\$100,840};
+  \node[anchor=east] at (5.6,0) {Operations Research Analysts};
+  \draw[fill=structure.fg!72,draw=none] (5.75,-0.10) rectangle (7.973,0.10);
+  \node[anchor=west] at (8.073,0) {\$88,940};
+\end{tikzpicture}}
+\end{center}
+\vspace{-0.4em}
+{\tiny Source cited by prompt: U.S. Bureau of Labor Statistics, \texttt{https://data.bls.gov}.}
+}
+\end{frame}
+
+% Q4
+\begin{frame}[t]{Q4}
+\only<1>{%
+\begin{block}{\Large{What if I am not interested in a math-heavy profession?}}
+\large{Medicine, Airline Piloting, Management, Law, Sales, Marketing, or Trades also pay well.}
+\end{block}}
+\only<2->{%
+\begin{block}{\Large{What if I am not interested in a math-heavy profession?}}
+\large{Medicine, Airline Piloting, Management, Law, Sales, Marketing, or Trades also pay well. But...}
+\end{block}}
+\only<3->{%
+\begin{block}{Mathematical reasoning trains you to ask and answer}
+\begin{itemize}
+  \item What exactly is being claimed?
+  \item What do the words and definitions mean?
+  \item What assumptions are being made?
+  \item What facts, rules, or previous results are relevant?
+  \item Does the conclusion actually follow from the assumptions?
+  \item Is there a counterexample?
+  \item Does this pattern always continue, or only for the examples I have seen?
+  \item Am I reasoning about reality, a measurement, or a mathematical model?
+\end{itemize}
+\end{block}}
+\end{frame}
+
+% Q5
+\begin{frame}[t]{Q5}
+\only<1>{%
+\begin{block}{\Large{How much effort would it take to master all existing mathematical knowledge?}}
+\large{Any guesses?}
+\end{block}}
+
+\only<2->{%
+\resizebox{\textwidth}{0.80\textheight}{%
+\begin{tikzpicture}[
+    root/.style={
+        ellipse,
+        draw=structure.fg,
+        fill=structure.fg!25,
+        line width=0.8pt,
+        align=center,
+        font=\bfseries\small,
+        inner sep=4pt,
+        minimum width=2.7cm,
+        minimum height=1.1cm
+    },
+    area/.style={
+        ellipse,
+        draw=structure.fg,
+        fill=structure.fg!16,
+        line width=0.7pt,
+        align=center,
+        font=\bfseries\scriptsize,
+        inner sep=3pt,
+        minimum width=2.35cm,
+        minimum height=0.85cm
+    },
+    topic/.style={
+        ellipse,
+        draw=structure.fg,
+        fill=structure.fg!7,
+        line width=0.45pt,
+        align=center,
+        font=\tiny,
+        inner sep=2pt,
+        minimum width=1.55cm,
+        minimum height=0.52cm
+    },
+    edge/.style={
+        draw=structure.fg!45,
+        line width=0.35pt
+    },
+    majorEdge/.style={
+        draw=structure.fg!55,
+        line width=0.55pt
+    },
+    cross/.style={
+        draw=structure.fg!60,
+        dashed,
+        line width=0.42pt,
+        -{Latex[length=1.4mm]}
+    }
+]
+
+% --------------------------------------------------------------------
+% Root
+% --------------------------------------------------------------------
+
+\node[root] (math) at (0,0) {Mathematics};
+
+% --------------------------------------------------------------------
+% First-level areas
+% --------------------------------------------------------------------
+
+\node[area] (found) at (-6.2, 3.25) {Foundations\\language, logic, structure};
+\node[area] (disc)  at (-2.1, 3.75) {Discrete math\\and computation};
+\node[area] (alg)   at ( 2.25, 3.75) {Algebra\\and arithmetic};
+\node[area] (geom)  at ( 6.25, 3.25) {Geometry\\and topology};
+
+\node[area] (anal)  at (-6.25,-0.85) {Analysis};
+\node[area] (eqdyn) at (-2.15,-3.70) {Equations\\and dynamics};
+\node[area] (prob)  at ( 2.25,-3.70) {Probability\\statistics, uncertainty};
+\node[area] (appl)  at ( 6.25,-0.85) {Applied math\\and modeling};
+
+\foreach \x in {found,disc,alg,geom,anal,eqdyn,prob,appl}
+{
+    \draw[majorEdge] (math) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Foundations
+% --------------------------------------------------------------------
+
+\node[topic] (logic)    at (-8.25,4.65) {Mathematical\\logic};
+\node[topic] (setth)    at (-7.05,5.05) {Set\\theory};
+\node[topic] (modelth)  at (-5.80,5.05) {Model\\theory};
+\node[topic] (prooft)   at (-4.60,4.65) {Proof\\theory};
+
+\node[topic] (comput)   at (-8.25,3.45) {Computability};
+\node[topic] (typever)  at (-4.35,3.45) {Type theory\\formal verification};
+\node[topic] (catth)    at (-7.55,2.25) {Category\\theory};
+\node[topic] (order)    at (-5.05,2.25) {Order theory\\lattices};
+
+\foreach \x in {logic,setth,modelth,prooft,comput,typever,catth,order}
+{
+    \draw[edge] (found) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Discrete math and computation
+% --------------------------------------------------------------------
+
+\node[topic] (comb)     at (-3.95,5.25) {Combinatorics};
+\node[topic] (graph)    at (-2.75,5.45) {Graph\\theory};
+\node[topic] (extcomb)  at (-1.55,5.45) {Extremal\\combinatorics};
+\node[topic] (enumcomb) at (-0.35,5.25) {Enumerative\\combinatorics};
+
+\node[topic] (algcomb)  at (-4.15,4.15) {Algebraic\\combinatorics};
+\node[topic] (disgeom)  at (-0.10,4.15) {Discrete\\geometry};
+
+\node[topic] (tcs)      at (-4.15,3.05) {Theoretical\\computer science};
+\node[topic] (algo)     at (-2.80,2.65) {Algorithms};
+\node[topic] (complexity) at (-1.45,2.65) {Complexity};
+\node[topic] (coding)   at (-0.10,3.05) {Coding\\cryptography};
+\node[topic] (info)     at (-2.10,1.85) {Information\\theory};
+
+\foreach \x in {comb,graph,extcomb,enumcomb,algcomb,disgeom,tcs,algo,complexity,coding,info}
+{
+    \draw[edge] (disc) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Algebra and arithmetic
+% --------------------------------------------------------------------
+
+\node[topic] (lin)      at (0.45,5.25) {Linear\\algebra};
+\node[topic] (group)    at (1.65,5.50) {Group\\theory};
+\node[topic] (ring)     at (2.90,5.50) {Ring\\theory};
+\node[topic] (commalg)  at (4.15,5.25) {Commutative\\algebra};
+
+\node[topic] (field)    at (0.40,4.15) {Fields\\Galois theory};
+\node[topic] (rep)      at (4.10,4.15) {Representation\\theory};
+
+\node[topic] (homalg)   at (0.55,3.05) {Homological\\algebra};
+\node[topic] (numth)    at (1.75,2.65) {Number\\theory};
+\node[topic] (algnt)    at (3.00,2.65) {Algebraic\\number theory};
+\node[topic] (annt)     at (4.25,3.05) {Analytic\\number theory};
+\node[topic] (arithgeo) at (2.35,1.85) {Arithmetic\\geometry};
+
+\foreach \x in {lin,group,ring,commalg,field,rep,homalg,numth,algnt,annt,arithgeo}
+{
+    \draw[edge] (alg) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Geometry and topology
+% --------------------------------------------------------------------
+
+\node[topic] (synth)    at (4.75,4.65) {Synthetic\\geometry};
+\node[topic] (convex)   at (5.95,5.05) {Convex\\geometry};
+\node[topic] (diffgeo)  at (7.20,5.05) {Differential\\geometry};
+\node[topic] (riem)     at (8.40,4.65) {Riemannian\\geometry};
+
+\node[topic] (symp)     at (4.75,3.45) {Symplectic\\contact};
+\node[topic] (alggeo)   at (8.50,3.45) {Algebraic\\geometry};
+
+\node[topic] (topo)     at (5.05,2.25) {Topology};
+\node[topic] (algtop)   at (6.25,1.85) {Algebraic\\topology};
+\node[topic] (manifold) at (7.45,1.85) {Manifolds\\global analysis};
+\node[topic] (lowdim)   at (8.65,2.25) {Low-dimensional\\topology};
+
+\foreach \x in {synth,convex,diffgeo,riem,symp,alggeo,topo,algtop,manifold,lowdim}
+{
+    \draw[edge] (geom) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Analysis
+% --------------------------------------------------------------------
+
+\node[topic] (real)     at (-8.55,0.55) {Real\\analysis};
+\node[topic] (measure)  at (-7.35,0.95) {Measure\\theory};
+\node[topic] (fanal)    at (-6.10,0.95) {Functional\\analysis};
+\node[topic] (operator) at (-4.85,0.55) {Operator\\theory};
+
+\node[topic] (harmonic) at (-8.55,-0.65) {Harmonic\\analysis};
+\node[topic] (complexa) at (-4.80,-0.65) {Complex\\analysis};
+
+\node[topic] (scv)      at (-8.35,-1.85) {Several complex\\variables};
+\node[topic] (special)  at (-7.10,-2.25) {Special\\functions};
+\node[topic] (approx)   at (-5.85,-2.25) {Approximation};
+\node[topic] (variat)   at (-4.60,-1.85) {Calculus of\\variations};
+\node[topic] (optim)    at (-6.35,-3.05) {Optimization};
+
+\foreach \x in {real,measure,fanal,operator,harmonic,complexa,scv,special,approx,variat,optim}
+{
+    \draw[edge] (anal) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Equations and dynamics
+% --------------------------------------------------------------------
+
+\node[topic] (ode)      at (-4.25,-4.90) {Ordinary diff.\\equations};
+\node[topic] (pde)      at (-3.05,-5.30) {Partial diff.\\equations};
+\node[topic] (dyn)      at (-1.85,-5.30) {Dynamical\\systems};
+\node[topic] (ergodic)  at (-0.65,-4.90) {Ergodic\\theory};
+
+\node[topic] (diffeq)   at (-4.25,-3.75) {Difference\\equations};
+\node[topic] (inteq)    at (-0.65,-3.75) {Integral\\equations};
+\node[topic] (numerical) at (-3.05,-2.55) {Numerical\\analysis};
+\node[topic] (scicomp)  at (-1.85,-2.55) {Scientific\\computing};
+
+\foreach \x in {ode,pde,dyn,ergodic,diffeq,inteq,numerical,scicomp}
+{
+    \draw[edge] (eqdyn) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Probability, statistics, uncertainty
+% --------------------------------------------------------------------
+
+\node[topic] (probth)   at (0.35,-4.90) {Probability\\theory};
+\node[topic] (stoch)    at (1.55,-5.30) {Stochastic\\processes};
+\node[topic] (stocha)   at (2.75,-5.30) {Stochastic\\analysis};
+\node[topic] (stats)    at (3.95,-4.90) {Statistics};
+
+\node[topic] (statlearn) at (0.45,-3.75) {Statistical\\learning};
+\node[topic] (decision) at (1.75,-2.55) {Decision\\theory};
+\node[topic] (game)     at (3.05,-2.55) {Game\\theory};
+\node[topic] (finance)  at (4.25,-3.75) {Financial\\mathematics};
+
+\foreach \x in {probth,stoch,stocha,stats,statlearn,decision,game,finance}
+{
+    \draw[edge] (prob) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Applied mathematics and modeling
+% --------------------------------------------------------------------
+
+\node[topic] (mech)     at (4.60,0.55) {Mechanics};
+\node[topic] (fluid)    at (5.80,0.95) {Fluid\\mechanics};
+\node[topic] (mathphys) at (7.05,0.95) {Mathematical\\physics};
+\node[topic] (control)  at (8.30,0.55) {Systems\\control};
+
+\node[topic] (or)       at (4.60,-0.65) {Operations\\research};
+\node[topic] (bio)      at (8.30,-0.65) {Biology\\medicine};
+
+\node[topic] (econ)     at (5.35,-1.85) {Economics};
+\node[topic] (geoapp)   at (7.55,-1.85) {Geoscience\\astronomy};
+
+\foreach \x in {mech,fluid,mathphys,control,or,bio,econ,geoapp}
+{
+    \draw[edge] (appl) -- (\x);
+}
+
+% --------------------------------------------------------------------
+% Cross-connections: dashed arrows show that mathematics is not a tree.
+% --------------------------------------------------------------------
+
+\draw[cross] (catth) to[bend left=8] (alggeo);
+\draw[cross] (catth) to[bend right=8] (algtop);
+\draw[cross] (logic) to[bend right=10] (tcs);
+\draw[cross] (comput) to[bend right=8] (complexity);
+
+\draw[cross] (graph) to[bend right=8] (algo);
+\draw[cross] (numth) to[bend right=10] (coding);
+\draw[cross] (info) to[bend right=10] (coding);
+
+\draw[cross] (commalg) to[bend left=8] (alggeo);
+\draw[cross] (alggeo) to[bend left=8] (arithgeo);
+\draw[cross] (rep) to[bend left=8] (numth);
+\draw[cross] (homalg) to[bend right=8] (algtop);
+
+\draw[cross] (measure) to[bend right=8] (probth);
+\draw[cross] (fanal) to[bend right=8] (pde);
+\draw[cross] (operator) to[bend left=8] (mathphys);
+\draw[cross] (harmonic) to[bend right=8] (pde);
+\draw[cross] (optim) to[bend right=10] (or);
+
+\draw[cross] (diffgeo) to[bend left=8] (mathphys);
+\draw[cross] (manifold) to[bend left=8] (pde);
+\draw[cross] (symp) to[bend right=8] (mech);
+
+\draw[cross] (dyn) to[bend right=8] (ergodic);
+\draw[cross] (pde) to[bend right=8] (fluid);
+\draw[cross] (numerical) to[bend right=8] (scicomp);
+\draw[cross] (scicomp) to[bend right=8] (fluid);
+
+\draw[cross] (probth) to[bend right=8] (stats);
+\draw[cross] (stoch) to[bend right=8] (finance);
+\draw[cross] (statlearn) to[bend right=8] (bio);
+\draw[cross] (game) to[bend right=8] (econ);
+\draw[cross] (control) to[bend right=8] (dyn);
+
+% --------------------------------------------------------------------
+% Legend
+% --------------------------------------------------------------------
+
+\node[
+    align=left,
+    font=\tiny,
+    draw=structure.fg!35,
+    fill=white,
+    rounded corners,
+    inner sep=3pt
+] at (0,-6.35) {
+    \textbf{Solid edges:} broad subject hierarchy \qquad
+    \textbf{Dashed arrows:} major cross-connections
+};
+
+\end{tikzpicture}%
+}
+}
+
+\end{frame}
+
+% Q6
+\begin{frame}[t]{Q6}
+\only<1>{%
+\begin{block}{\Large{Isn't math mostly just doing addition, subtraction, multiplication, division and solving equations? Why is there anything left to discover?}}
+\large{Guesses?}
+\end{block}}
+
+\only<2>{%
+\begin{block}{\Large{Isn't math mostly just doing addition, subtraction, multiplication, division, and solving equations? Why is there anything left to discover?}}
+\end{block}
+\begin{block}{Mathematicians often do things like this}
+\begin{enumerate}
+  \item Study examples.
+  \item Look for patterns, structure, and relationships.
+  \item Make a conjecture.
+  \item Search for counterexamples and/or try to prove the conjecture.  
+  \item Improve the definitions.
+  \item Build more general models, theory, and algorithms.
+  \item Use the findings to ask solve existing problems and ask new questions.
+\end{enumerate}
+\end{block}}
+\end{frame}
+
+% Q7
+\begin{frame}[t]{Q7}
+\only<1>{%
+\begin{block}{\Large{This sounds like scientific reasoning. What is the difference between mathematics and science?}}
+\large{Guesses?}
+\end{block}}
+\only<2>{%
+\begin{block}{\Large{This sounds like scientific reasoning. What is the difference between mathematics and science?}}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{0.27\textwidth}XX@{}}
+\toprule
+\textbf{Question} & \textbf{Mathematical statements} & \textbf{Scientific statements} \\
+\midrule
+Makes claims about reality? & Usually about defined objects and assumptions. & Yes, usually about the natural or social world. \\
+Is disproven with one counterexample? & A universal claim is disproven by one valid counterexample. & A strong counterexample matters, but measurements and assumptions must be checked. \\
+Requires 100\% certainty? & Proof gives certainty relative to definitions and assumptions. & Conclusions are evidence-based and provisional. \\
+How is it verified? & Logical proof from definitions, axioms, and previous results. & Observation, experiment, measurement, replication, and prediction. \\
+Likelihood of being superseded & Theorems remain true within their assumptions, though theories may be generalized. & Models are often refined, limited, or replaced by better models. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\end{block}}
+\end{frame}
+
+% Q8
+\begin{frame}[t]{Q8}
+\only<1>{%
+\begin{block}{\Large{What will we do in this course?}}
+\large{Help each other with our mathematical journeys.}
+\end{block}}
+\end{frame}
+
+% Page 9
+\begin{frame}[t]{Follow-up questions}
+\vfill
+\begin{enumerate}
+  \item<2-> Did anything in this introduction surprise you or change the way you think about math?
+  \item<3-> What are you hoping to learn in this class?
+  \item<4-> Do you have questions for us?
+\end{enumerate}
+\vfill
+\end{frame}
+
+% Page 11
+\begin{frame}[t]{Motivation for Mathematical Reasoning}
+\begin{center}
+\Large A pattern can look convincing for a long time.
+\end{center}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item<2-> $31$ is prime
+  \item<3-> $331$ is prime
+  \item<4-> $3331$ is prime
+  \item<5-> $33331$ is prime
+  \item<6-> $333331$ is prime
+  \item<7-> $33333331$ is prime
+  \item<8-> $333333331 = 17 \times 19607843$
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\only<9->{%
+\begin{block}{Lesson}
+There are many compelling patterns that hold for a very large number of cases, but are not always true.
+
+\medskip
+Patterns give us clues about what to investigate. They do not count as mathematical proof.
+\end{block}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% Page 12
+\begin{frame}[t]{Motivation for Mathematical Reasoning, continued}
+\scriptsize
+\only<1>{
+\begin{block}{Does multiplication of a number by another make it at least as big?}
+\[
+1\cdot 2 = 2,\quad 2\cdot 2 = 4,\quad 3\cdot 5 = 15.
+\]
+\end{block}
+}
+\only<2->{
+\begin{block}{Does multiplication of a number by another make it at least as big?}
+\[
+4 \cdot \frac{1}{2} = 2
+\]
+\end{block}
+}
+\only<3>{
+\begin{block}{Does multiplication by a number at least $1$ make it at least as big?}
+\[
+1\cdot 2 = 2,\quad 2\cdot 2 = 4,\quad 3\cdot 5 = 15.
+\]
+\end{block}
+}
+\only<4->{
+\begin{block}{Does multiplication by a number at least $1$ make it at least as big?}
+\[
+(-2)\cdot 3 = -6 < -2
+\]
+\end{block}
+}
+\only<5>{
+\begin{block}{Does multiplication of a nonnegative number by a number at least $1$ make it at least as big?}
+\[
+1\cdot 2 = 2,\quad 2\cdot 2 = 4,\quad 3\cdot 5 = 15.
+\]
+\end{block}
+}
+\only<6>{
+\begin{block}{Does multiplication of a nonnegative number by a number at least $1$ make it at least as big?}
+Suppose $a\ge 0$ and $b\ge 1$. We want to know whether $a\le ab$.
+\[
+ a\le ab \iff a - a\le ab - a \iff 0\le a(b-1).
+\]
+Since $b\ge 1$, $b-1\ge 0$. Since $a\ge 0$ and $b-1\ge 0$, we get $a(b-1)\ge 0$.
+So the claim is true.
+\end{block}
+}
+
+\end{frame}
+
+% Page 13
+\begin{frame}[t]{Motivation for Mathematical Reasoning, continued}
+\scriptsize
+\only<1>{
+\begin{block}{When solving equations, is it always safe to ``do the same thing to both sides''?}
+What should safe mean here?
+\end{block}
+}
+
+\only<2->{
+\begin{block}{When solving equations, is it always safe to ``do the same thing to both sides''?}
+Not always.
+\end{block}
+}
+
+\only<3>{
+\begin{block}{Squaring can add solutions}
+Consider $x-1=2$. If $x=-1$, then $-2=2$, so $-1$ is not a solution.
+
+After squaring both sides,
+\[
+(x-1)^2=2^2,
+\]
+$x=-1$ does solve the new equation.
+\end{block}
+}
+
+\only<4>{
+\begin{block}{Dividing can remove solutions}
+Consider
+\[
+x^2=x.
+\]
+This has solutions $x=0$ and $x=1$. However,
+\[
+\frac{x^2}{x}=\frac{x}{x}
+\]
+only makes sense when $x\ne 0$, and then gives $x=1$. The solution $x=0$ was lost.
+\end{block}
+}
+\end{frame}
+
+\end{document}

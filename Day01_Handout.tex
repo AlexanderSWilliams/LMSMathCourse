@@ -1,0 +1,632 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,longtable,booktabs,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=2.2em, itemsep=0.55em}
+\setlist[enumerate,2]{label=\textbf{\alph*)}, leftmargin=2em, itemsep=0.25em}
+\setlist[itemize]{leftmargin=1.7em, itemsep=0.25em}
+
+\newcommand{\blank}{\rule{1.1cm}{0.4pt}}
+\newcommand{\bigblank}{\rule{2.4cm}{0.4pt}}
+\newcommand{\ansline}{\rule{0.95\linewidth}{0.4pt}}
+\newcommand{\sym}[1]{\ensuremath{#1}}
+\newcommand{\AND}{\mathbin{\&}}
+\newcommand{\OR}{\mathbin{\lor}}
+\newcommand{\IMP}{\mathbin{\to}}
+\newcommand{\IFF}{\mathbin{\leftrightarrow}}
+\newcommand{\NOT}{\neg}
+\newcommand{\xorform}[2]{\ensuremath{(#1 \lor #2)\ \&\ (\neg #1 \lor \neg #2)}}
+
+\newtcolorbox{examplebox}{
+  enhanced,
+  colback=blue!4,
+  colframe=blue!45!black,
+  title=Worked example,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\newtcolorbox{teacherbox}{
+  enhanced,
+  colback=yellow!8,
+  colframe=yellow!45!black,
+  title=Teacher note,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\newtcolorbox{rulebox}[1]{
+  enhanced,
+  colback=green!4,
+  colframe=green!45!black,
+  title=#1,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\title{Logic Translation and Mathematical Reasoning Worksheet}
+\author{Introductory Propositional Logic for Middle School Students}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{rulebox}{Symbols used in this worksheet}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Symbol & Read as & Meaning \\
+\midrule
+\(\neg P\) & not \(P\) & \(P\) is false \\
+\(P \AND Q\) & \(P\) and \(Q\) & both are true \\
+\(P \OR Q\) & \(P\) or \(Q\) & at least one is true; maybe both \\
+\(P \IMP Q\) & if \(P\), then \(Q\) & whenever \(P\) is true, \(Q\) is true \\
+\(P \IFF Q\) & \(P\) iff \(Q\) & \(P\) and \(Q\) have the same truth value \\
+\bottomrule
+\end{tabular}
+\end{center}
+Unless a problem says ``but not both,'' the word ``or'' is inclusive: one or the other or both.
+\end{rulebox}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Identify the Meaning of Each Variable}
+
+\textbf{Directions.} Each problem gives an English sentence and a symbolic equivalent. Identify what each variable means.
+
+\begin{examplebox}
+Sentence: Bob is hungry and Sue is tired.\par
+Symbolic equivalent: \(H \AND T\).\par
+Answer: \(H=\) Bob is hungry. \(T=\) Sue is tired.
+\end{examplebox}
+
+\begin{examplebox}
+Sentence: You enter the bonus room only if you find the silver key.\par
+Symbolic equivalent: \(E \IMP K\).\par
+Answer: \(E=\) You enter the bonus room. \(K=\) You find the silver key.\par
+Reason: ``\(A\) only if \(B\)'' translates as \(A \IMP B\).
+\end{examplebox}
+
+\begin{examplebox}
+Sentence: Either Zoe joins art club or Zoe joins coding club, but not both.\par
+Symbolic equivalent: \((A \OR C) \AND (\neg A \OR \neg C)\), equivalently \(A \IFF \neg C\).\par
+Answer: \(A=\) Zoe joins art club. \(C=\) Zoe joins coding club.\par
+Reason: ``Either/or, but not both'' means exactly one of the two happens.
+\end{examplebox}
+
+\subsection*{Problem Set 1}
+
+\begin{enumerate}
+\item Sentence: The pizza is hot.\par Symbolic equivalent: \(P\).\par What does \(P\) mean?  \par Answer: \ansline
+
+\item Sentence: The hallway is not quiet.\par Symbolic equivalent: \(\neg Q\).\par What does \(Q\) mean?  \par Answer: \ansline
+
+\item Sentence: The cat is sleeping and the dog is awake.\par Symbolic equivalent: \(C \AND D\).\par What do \(C\) and \(D\) mean?  \par Answer: \ansline
+
+\item Sentence: The app is loading, but the screen is frozen.\par Symbolic equivalent: \(L \AND F\).\par What do \(L\) and \(F\) mean?  \par Answer: \ansline
+
+\item Sentence: The magician is nervous although the trick is ready.\par Symbolic equivalent: \(N \AND R\).\par What do \(N\) and \(R\) mean?  \par Answer: \ansline
+
+\item Sentence: The team scores or the game goes to overtime.\par Symbolic equivalent: \(S \OR O\).\par What do \(S\) and \(O\) mean?  \par Answer: \ansline
+
+\item Sentence: The student chooses robotics or drama.\par Symbolic equivalent: \(R \OR D\).\par What do \(R\) and \(D\) mean?  \par Answer: \ansline
+
+\item Sentence: If the card is blue, then it earns a point.\par Symbolic equivalent: \(B \IMP P\).\par What do \(B\) and \(P\) mean?  \par Answer: \ansline
+
+\item Sentence: You enter the bonus room only if you find the silver key.\par Symbolic equivalent: \(E \IMP K\).\par What do \(E\) and \(K\) mean?  \par Answer: \ansline
+
+\item Sentence: The team will win if they score two more points.\par Symbolic equivalent: \(S \IMP W\).\par What do \(S\) and \(W\) mean?  \par Answer: \ansline
+
+\item Sentence: Provided that the battery is charged, the robot can start.\par Symbolic equivalent: \(C \IMP S\).\par What do \(C\) and \(S\) mean?  \par Answer: \ansline
+
+\item Sentence: The robot can start provided that the battery is charged.\par Symbolic equivalent: \(C \IMP S\).\par What do \(C\) and \(S\) mean?  \par Answer: \ansline
+
+\item Sentence: The portal opens iff the two gems match.\par Symbolic equivalent: \(P \IFF G\).\par What do \(P\) and \(G\) mean?  \par Answer: \ansline
+
+\item Sentence: The player wins if the final boss is defeated and the timer has not ended.\par Symbolic equivalent: \((B \AND \neg T) \IMP W\).\par What do \(B\), \(T\), and \(W\) mean?  \par Answer: \ansline
+
+\item Sentence: If the homework is done, then the student may play games and call friends.\par Symbolic equivalent: \(H \IMP (G \AND C)\).\par What do \(H\), \(G\), and \(C\) mean?  \par Answer: \ansline
+
+\item Sentence: The backpack is not heavy or the walk is short.\par Symbolic equivalent: \(\neg H \OR S\).\par What do \(H\) and \(S\) mean?  \par Answer: \ansline
+
+\item Sentence: If the alarm rings, then the teacher enters; and if the teacher enters, then the class begins.\par Symbolic equivalent: \((A \IMP T) \AND (T \IMP C)\).\par What do \(A\), \(T\), and \(C\) mean?  \par Answer: \ansline
+
+\item Sentence: The cup is cold iff it has ice and is not near the heater.\par Symbolic equivalent: \(C \IFF (I \AND \neg H)\).\par What do \(C\), \(I\), and \(H\) mean?  \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Choose Variables and Fill in the Blanks}
+
+\textbf{Directions.} Each problem gives an English sentence and a symbolic form with blanks. Choose variables, define them, and fill in the blanks. There may be more than one reasonable choice of letters.
+
+\begin{examplebox}
+Sentence: Ava brings snacks and Leo brings drinks.\par
+Symbolic form: \(\blank \AND \blank\).\par
+One answer: \(A \AND L\), where \(A=\) Ava brings snacks and \(L=\) Leo brings drinks.
+\end{examplebox}
+
+\begin{examplebox}
+Sentence: The badge glows only if the puzzle is solved.\par
+Symbolic form: \(\blank \IMP \blank\).\par
+One answer: \(G \IMP S\), where \(G=\) the badge glows and \(S=\) the puzzle is solved.\par
+Reason: ``\(A\) only if \(B\)'' means \(A \IMP B\).
+\end{examplebox}
+
+\subsection*{Problem Set 2}
+
+\begin{enumerate}
+\item Sentence: The treasure map is missing.\par Symbolic form: \(\blank\).\par Answer: \ansline
+
+\item Sentence: The dragon is not angry.\par Symbolic form: \(\neg \blank\).\par Answer: \ansline
+
+\item Sentence: The locker is open, but the book is gone.\par Symbolic form: \(\blank \AND \blank\).\par Answer: \ansline
+
+\item Sentence: The singer is excited although the crowd is quiet.\par Symbolic form: \(\blank \AND \blank\).\par Answer: \ansline
+
+\item Sentence: The train arrives or the bus arrives.\par Symbolic form: \(\blank \OR \blank\).\par Answer: \ansline
+
+\item Sentence: If the code is correct, then the door unlocks.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The door unlocks only if the code is correct.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: Provided that the ice melts, the river rises.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The river rises provided that the ice melts.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The robot moves iff the sensor works.\par Symbolic form: \(\blank \IFF \blank\).\par Answer: \ansline
+
+\item Sentence: The player wins if the shield is strong and the sword is sharp.\par Symbolic form: \((\blank \AND \blank) \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: If the lantern is lit, then the cave is bright or the path is visible.\par Symbolic form: \(\blank \IMP (\blank \OR \blank)\).\par Answer: \ansline
+
+\item Sentence: The cave is not bright and the path is not visible.\par Symbolic form: \(\neg \blank \AND \neg \blank\).\par Answer: \ansline
+
+\item Sentence: The match starts iff the referee is ready.\par Symbolic form: \(\blank \IFF \blank\).\par Answer: \ansline
+
+\item Sentence: If Nora joins the team, then Max joins the team. If Max joins, then the team has enough players.\par Symbolic form: \((\blank \IMP \blank) \AND (\blank \IMP \blank)\).\par Answer: \ansline
+
+\item Sentence: The badge glows if the puzzle is solved.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The badge glows only if the puzzle is solved.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The comic is funny, yet the ending is surprising.\par Symbolic form: \(\blank \AND \blank\).\par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Translate English Sentences into Symbols}
+
+\textbf{Directions.} Translate each sentence into symbols and define your variables. Use one variable for each basic claim.
+
+\begin{examplebox}
+Sentence: Bob is hungry and Sue is tired.\par
+One answer: \(B \AND S\), where \(B=\) Bob is hungry and \(S=\) Sue is tired.
+\end{examplebox}
+
+\begin{examplebox}
+Sentence: The poster prints provided that the printer has paper.\par
+One answer: \(P \IMP O\), where \(P=\) the printer has paper and \(O=\) the poster prints.\par
+Reason: ``\(A\) provided that \(B\)'' means ``if \(B\), then \(A\).''
+\end{examplebox}
+
+\subsection*{Problem Set 3}
+
+\begin{enumerate}
+\item The robot is broken. \par Answer: \ansline
+\item The game is not over. \par Answer: \ansline
+\item The soup is spicy and the bread is warm. \par Answer: \ansline
+\item The villain laughs, but the hero escapes. \par Answer: \ansline
+\item The kite flies although the wind is weak. \par Answer: \ansline
+\item The door is locked or the window is open. \par Answer: \ansline
+\item If the cloud is dark, then the picnic moves inside. \par Answer: \ansline
+\item The player gets a badge only if the quest is complete. \par Answer: \ansline
+\item Provided that the printer has paper, the poster prints. \par Answer: \ansline
+\item The poster prints provided that the printer has paper. \par Answer: \ansline
+\item The light turns green iff the sensor detects a bike. \par Answer: \ansline
+\item The student gets a sticker if the answer is correct and the explanation is clear. \par Answer: \ansline
+\item If the power goes out, then the Wi-Fi stops working or the lights turn off. \par Answer: \ansline
+\item The treasure is not hidden in the cave and not hidden under the tree. \par Answer: \ansline
+\item The team practices if the gym is open, and the game happens if the team practices. \par Answer: \ansline
+\item The class watches a video iff the projector works and the speakers work. \par Answer: \ansline
+\item If the dragon is asleep or the gate is open, then the knight enters. \par Answer: \ansline
+\item Either Zoe joins chess club or Zoe joins art club, but not both. \par Answer: \ansline
+\item The garden grows provided that it rains and the soil is healthy. \par Answer: \ansline
+\item The garden grows only if it rains and the soil is healthy. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Negating English Statements}
+
+\textbf{Directions.} Write an equivalent English statement that means the original sentence is false. Try to write a clear negation, not just ``It is not true that ...''.
+
+\begin{rulebox}{Useful negation rules}
+\begin{center}
+\begin{tabular}{rcl}
+\(\neg(\neg P)\) & is equivalent to & P \\
+\(\neg(P \AND Q)\) & is equivalent to & \(\neg P \OR \neg Q\) \\
+\(\neg(P \OR Q)\) & is equivalent to & \(\neg P \AND \neg Q\) \\
+\(\neg(P \IMP Q)\) & is equivalent to & \(P \AND \neg Q\) \\
+\(\neg(P \IFF Q)\) & is equivalent to & \((\neg P \IFF \neg Q) \\
+\end{tabular}
+\end{center}
+\end{rulebox}
+
+\begin{examplebox}
+Original: The robot is charged.\par
+Negation: The robot is not charged.\par
+Symbolically: if \(C=\) the robot is charged, then the negation of \(C\) is \(\neg C\).
+\end{examplebox}
+
+\begin{examplebox}
+Original: The hallway is not quiet.\par
+Negation: The hallway is quiet.\par
+Symbolically: if \(Q=\) the hallway is quiet, then the original is \(\neg Q\), and its negation is \(Q\).
+\end{examplebox}
+
+\begin{examplebox}
+Original: The pencil is sharp and the eraser is clean.\par
+Negation: The pencil is not sharp or the eraser is not clean.\par
+Symbolically: the negation of \(P \AND E\) is \(\neg P \OR \neg E\).
+\end{examplebox}
+
+\begin{examplebox}
+Original: If the bell rings, then class starts.\par
+Negation: The bell rings and class does not start.\par
+Symbolically: the negation of \(B \IMP C\) is \(B \AND \neg C\).
+\end{examplebox}
+
+\begin{examplebox}
+Original: The door opens iff the password is correct.\par
+Negation: The door does not opens iff the password is correct.\par
+Symbolically: the negation of \(D \IFF P\) is \((\neg D \IFF \neg P).
+\end{examplebox}
+
+\subsection*{Problem Set 4}
+
+\begin{enumerate}
+\item The tablet is charged. \par Answer: \ansline
+\item The locker is open.  \par Answer: \ansline
+\item The team does not have practice.  \par Answer: \ansline
+\item The robot never misses a turn.  \par Answer: \ansline
+\item The hallway is not noisy.  \par Answer: \ansline
+\item The pencil is sharp and the eraser is clean. \par Answer: \ansline
+\item The game is fun but the rules are confusing. \par Answer: \ansline
+\item The cat is awake although the room is dark. \par Answer: \ansline
+\item The snack is popcorn or the snack is pretzels. \par Answer: \ansline
+\item The backpack is under the desk or in the locker. \par Answer: \ansline
+\item If the bell rings, then class starts. \par Answer: \ansline
+\item The player may enter only if the badge is glowing. \par Answer: \ansline
+\item Provided that the battery is charged, the robot starts. \par Answer: \ansline
+\item The door opens iff the password is correct. \par Answer: \ansline
+\item The light is on iff the switch is up. \par Answer: \ansline
+\item The dragon is asleep and the gate is not locked. \par Answer: \ansline
+\item The room is clean or the robot is not working. \par Answer: \ansline
+\item If the map is accurate and the compass works, then the hikers reach camp. \par Answer: \ansline
+\item If the chef cooks pasta or rice, then the team has dinner. \par Answer: \ansline
+\item The screen turns on iff the battery is charged and the power button works. \par Answer: \ansline
+\item The student wins a prize only if the solution is correct or the drawing is creative. \par Answer: \ansline
+\item The club meets provided that the coach is present and the gym is open. \par Answer: \ansline
+\item The robot does not move and the alarm does not ring. \par Answer: \ansline
+\item The cake is not chocolate or the frosting is not vanilla. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Equivalent Forms of Conditional Statements}
+
+\textbf{Directions.} For each problem, write the statement the the other two equivalent forms:
+\begin{enumerate}[label=\textbf{\roman*.}, itemsep=0.15em]
+\item Conditional form: \(A \IMP B\), read ``if \(A\), then \(B\).''
+\item Contrapositive form: \(\neg B \IMP \neg A\), read ``if not \(B\), then not \(A\).''
+\item Disjunction form: \(\neg A \OR B\), read ``not \(A\), or \(B\).''
+\end{enumerate}
+
+\begin{examplebox}
+Start: If the ticket is valid, then the scanner beeps.\par
+Let \(T=\) the ticket is valid. Let \(S=\) the scanner beeps.\par
+Conditional: \(T \IMP S\). If the ticket is valid, then the scanner beeps.\par
+Contrapositive: \(\neg S \IMP \neg T\). If the scanner does not beep, then the ticket is not valid.\par
+Disjunction: \(\neg T \OR S\). Either the ticket is not valid, or the scanner beeps.
+\end{examplebox}
+
+\subsection*{Problem Set 5}
+
+\begin{enumerate}
+\item If the campfire is lit, then the marshmallows melt.  \par Answer: \ansline
+\item If the comic is rare, then the collector wants it. \par Answer: \ansline
+\item If the app updates, then the new level appears. \par Answer: \ansline
+\item If the door does not unlock, then the code is not correct. \par Answer: \ansline
+\item If the robot does not start, then the battery is not charged. \par Answer: \ansline
+\item If the audience does not cheer, then the trick did not work. \par Answer: \ansline
+\item Either the homework is not finished, or the student may play games. \par Answer: \ansline
+\item Either the map is not accurate, or the hikers reach camp. \par Answer: \ansline
+\item Either the puzzle is not solved, or the treasure chest opens. \par Answer: \ansline
+\item The player enters the arena only if the gate is open. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Modus Tollens}
+
+\begin{rulebox}{Modus tollens}
+\[
+\frac{A \IMP B \qquad \neg B}{\therefore \neg A}
+\]
+If \(A\) would force \(B\), but \(B\) is false, then \(A\) must also be false.
+\end{rulebox}
+
+\begin{examplebox}
+Premise 1: If the alarm is set, then the light blinks.\par
+Premise 2: The light does not blink.\par
+Conclusion: The alarm is not set.
+\end{examplebox}
+
+\subsection*{Problem Set 6}
+
+\textbf{Directions.} Use modus tollens to write the conclusion.
+
+\begin{enumerate}
+\item If the cake is baked, then the oven was on. The oven was not on. \par Answer: \ansline
+\item If Maya joins debate, then she attends practice. Maya does not attend practice. \par Answer: \ansline
+\item If the robot hears the command, then the sensor flashes. The sensor does not flash. \par Answer: \ansline
+\item If the badge is real, then it scans. The badge does not scan. \par Answer: \ansline
+\item If a number is divisible by 4, then it is even. The number is not even. \par Answer: \ansline
+\item If the door unlocks, then the code is correct. The code is not correct. \par Answer: \ansline
+\item The team enters the tournament only if it has five members. The team does not have five members. \par Answer: \ansline
+\item Provided that the subscription is active, the game updates. The game does not update. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Hypothetical Syllogism}
+
+\begin{rulebox}{Hypothetical syllogism}
+\[
+\frac{A \IMP B \qquad B \IMP C}{\therefore A \IMP C}
+\]
+If \(A\) leads to \(B\), and \(B\) leads to \(C\), then \(A\) leads to \(C\).
+\end{rulebox}
+
+\begin{examplebox}
+Premise 1: If the key is found, then the chest opens.\par
+Premise 2: If the chest opens, then the map appears.\par
+Conclusion: If the key is found, then the map appears.
+\end{examplebox}
+
+\subsection*{Problem Set 7}
+
+\textbf{Directions.} Use hypothetical syllogism to write the conclusion.
+
+\begin{enumerate}
+\item If Nia studies the spells, then she passes the wizard quiz. If she passes the wizard quiz, then she earns a star. \par Answer: \ansline
+\item If the key is found, then the chest opens. If the chest opens, then the map appears. \par Answer: \ansline
+\item If the robot charges, then the robot starts. If the robot starts, then it cleans the room. \par Answer: \ansline
+\item If the rain stops, then the game starts. If the game starts, then the crowd cheers. \par Answer: \ansline
+\item If the puzzle is solved, then the door opens. If the door opens, then the treasure is found. \par Answer: \ansline
+\item If a number is divisible by 4, then it is even. If a number is even, then it is not odd. \par Answer: \ansline
+\item If the club meets, then the sponsor is present. If the sponsor is present, then the permission slip is approved. \par Answer: \ansline
+\item Provided that the battery is charged, the drone flies. If the drone flies, then the camera records. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Disjunctive Syllogism}
+
+\begin{rulebox}{Disjunctive syllogism}
+\[
+\frac{A \OR B \qquad \neg A}{\therefore B}
+\qquad\text{and}\qquad
+\frac{A \OR B \qquad \neg B}{\therefore A}
+\]
+If at least one of two choices is true, and one choice is false, then the other choice must be true.
+\end{rulebox}
+
+\begin{examplebox}
+Premise 1: The mascot is a tiger or a hawk.\par
+Premise 2: The mascot is not a tiger.\par
+Conclusion: The mascot is a hawk.
+\end{examplebox}
+
+\subsection*{Problem Set 8}
+
+\textbf{Directions.} Use disjunctive syllogism to write the conclusion.
+
+\begin{enumerate}
+\item The clue is under the mat or in the mailbox. The clue is not under the mat. \par Answer: \ansline
+\item Ava plays drums or guitar. Ava does not play drums. \par Answer: \ansline
+\item The answer is 12 or 15. The answer is not 12. \par Answer: \ansline
+\item The robot turned left or right. The robot did not turn left. \par Answer: \ansline
+\item The poster is red or blue. The poster is not blue. \par Answer: \ansline
+\item The snack is apples or carrots. The snack is not apples. \par Answer: \ansline
+\item The mystery box contains a coin or a key. The mystery box does not contain a key. \par Answer: \ansline
+\item The class project is a video or a poster. The class project is not a video. \par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section*{Answer Key}
+\addcontentsline{toc}{section}{Answer Key}
+
+\subsection*{Section 1 Answers}
+\begin{enumerate}
+\item \(P=\) the pizza is hot.
+\item \(Q=\) the hallway is quiet.
+\item \(C=\) the cat is sleeping; \(D=\) the dog is awake.
+\item \(L=\) the app is loading; \(F=\) the screen is frozen.
+\item \(N=\) the magician is nervous; \(R=\) the trick is ready.
+\item \(S=\) the team scores; \(O=\) the game goes to overtime.
+\item \(R=\) the student chooses robotics; \(D=\) the student chooses drama.
+\item \(B=\) the card is blue; \(P=\) the card earns a point.
+\item \(E=\) you enter the bonus room; \(K=\) you find the silver key.
+\item \(S=\) the team scores two more points; \(W=\) the team will win.
+\item \(C=\) the battery is charged; \(S=\) the robot can start.
+\item \(C=\) the battery is charged; \(S=\) the robot can start.
+\item \(P=\) the portal opens; \(G=\) the two gems match.
+\item \(B=\) the final boss is defeated; \(T=\) the timer has ended; \(W=\) the player wins.
+\item \(H=\) the homework is done; \(G=\) the student may play games; \(C=\) the student may call friends.
+\item \(H=\) the backpack is heavy; \(S=\) the walk is short.
+\item \(A=\) the alarm rings; \(T=\) the teacher enters; \(C=\) the class begins.
+\item \(C=\) the cup is cold; \(I=\) the cup has ice; \(H=\) the cup is near the heater.
+\end{enumerate}
+
+\subsection*{Section 2 Answers}
+Answers may vary in the choice of letters. One possible set of answers is shown.
+\begin{enumerate}
+\item \(M\), where \(M=\) the treasure map is missing.
+\item \(\neg A\), where \(A=\) the dragon is angry.
+\item \(O \AND G\), where \(O=\) the locker is open and \(G=\) the book is gone.
+\item \(E \AND Q\), where \(E=\) the singer is excited and \(Q=\) the crowd is quiet.
+\item \(T \OR B\), where \(T=\) the train arrives and \(B=\) the bus arrives.
+\item \(C \IMP U\), where \(C=\) the code is correct and \(U=\) the door unlocks.
+\item \(U \IMP C\), where \(U=\) the door unlocks and \(C=\) the code is correct.
+\item \(M \IMP R\), where \(M=\) the ice melts and \(R=\) the river rises.
+\item \(M \IMP R\), where \(M=\) the ice melts and \(R=\) the river rises.
+\item \(M \IFF S\), where \(M=\) the robot moves and \(S=\) the sensor works.
+\item \((H \AND S) \IMP W\), where \(H=\) the shield is strong, \(S=\) the sword is sharp, and \(W=\) the player wins.
+\item \(L \IMP (B \OR V)\), where \(L=\) the lantern is lit, \(B=\) the cave is bright, and \(V=\) the path is visible.
+\item \(\neg B \AND \neg V\), where \(B=\) the cave is bright and \(V=\) the path is visible.
+\item \(M \IFF R\), where \(M=\) the match starts and \(R=\) the referee is ready.
+\item \((N \IMP M) \AND (M \IMP E)\), where \(N=\) Nora joins, \(M=\) Max joins, and \(E=\) the team has enough players.
+\item \(S \IMP G\), where \(S=\) the puzzle is solved and \(G=\) the badge glows.
+\item \(G \IMP S\), where \(G=\) the badge glows and \(S=\) the puzzle is solved.
+\item \(F \AND S\), where \(F=\) the comic is funny and \(S=\) the ending is surprising.
+\end{enumerate}
+
+\subsection*{Section 3 Answers}
+Answers may vary in the choice of letters. One possible translation is shown.
+\begin{enumerate}
+\item \(R\), where \(R=\) the robot is broken.
+\item \(\neg O\), where \(O=\) the game is over.
+\item \(S \AND W\), where \(S=\) the soup is spicy and \(W=\) the bread is warm.
+\item \(L \AND E\), where \(L=\) the villain laughs and \(E=\) the hero escapes.
+\item \(F \AND W\), where \(F=\) the kite flies and \(W=\) the wind is weak.
+\item \(L \OR O\), where \(L=\) the door is locked and \(O=\) the window is open.
+\item \(D \IMP I\), where \(D=\) the cloud is dark and \(I=\) the picnic moves inside.
+\item \(B \IMP Q\), where \(B=\) the player gets a badge and \(Q=\) the quest is complete.
+\item \(P \IMP O\), where \(P=\) the printer has paper and \(O=\) the poster prints.
+\item \(P \IMP O\), where \(P=\) the printer has paper and \(O=\) the poster prints.
+\item \(G \IFF S\), where \(G=\) the light turns green and \(S=\) the sensor detects a bike.
+\item \((C \AND E) \IMP S\), where \(C=\) the answer is correct, \(E=\) the explanation is clear, and \(S=\) the student gets a sticker.
+\item \(P \IMP (W \OR L)\), where \(P=\) the power goes out, \(W=\) the Wi-Fi stops working, and \(L=\) the lights turn off.
+\item \(\neg C \AND \neg T\), where \(C=\) the treasure is hidden in the cave and \(T=\) the treasure is hidden under the tree.
+\item \((G \IMP P) \AND (P \IMP H)\), where \(G=\) the gym is open, \(P=\) the team practices, and \(H=\) the game happens.
+\item \(V \IFF (P \AND S)\), where \(V=\) the class watches a video, \(P=\) the projector works, and \(S=\) the speakers work.
+\item \((D \OR G) \IMP K\), where \(D=\) the dragon is asleep, \(G=\) the gate is open, and \(K=\) the knight enters.
+\item \((C \OR A) \AND (\neg C \OR \neg A)\), equivalently \(C \IFF \neg A\), where \(C=\) Zoe joins chess club and \(A=\) Zoe joins art club.
+\item \((R \AND S) \IMP G\), where \(R=\) it rains, \(S=\) the soil is healthy, and \(G=\) the garden grows.
+\item \(G \IMP (R \AND S)\), where \(G=\) the garden grows, \(R=\) it rains, and \(S=\) the soil is healthy.
+\end{enumerate}
+
+\subsection*{Section 4 Answers}
+Other clear English negations may also be correct.
+\begin{enumerate}
+\item The tablet is not charged.
+\item The locker is not open.
+\item The team has practice.
+\item The robot misses at least one turn.
+\item The hallway is noisy.
+\item The pencil is not sharp or the eraser is not clean.
+\item The game is not fun or the rules are not confusing.
+\item The cat is not awake or the room is not dark.
+\item The snack is not popcorn and the snack is not pretzels.
+\item The backpack is not under the desk and not in the locker.
+\item The bell rings and class does not start.
+\item The player may enter and the badge is not glowing.
+\item The battery is charged and the robot does not start.
+\item The door does not open iff and the password is correct.
+\item The light is not on iff and the switch is up.
+\item The dragon is not asleep or the gate is locked.
+\item The room is not clean and the robot is working.
+\item The map is accurate, the compass works, and the hikers do not reach camp.
+\item The chef cooks pasta or rice, and the team does not have dinner.
+\item Either the screen turns on and at least one of these fails: the battery is charged or the power button works; or the screen does not turn on and both the battery is charged and the power button works. More symbolically: \((S \AND \neg(B \AND P)) \OR (\neg S \AND (B \AND P))\).
+\item The student wins a prize, the solution is not correct, and the drawing is not creative.
+\item The coach is present, the gym is open, and the club does not meet.
+\item The robot moves or the alarm rings.
+\item The cake is chocolate and the frosting is vanilla.
+\end{enumerate}
+
+\subsection*{Section 5 Answers}
+For each problem, answers are written as conditional / contrapositive / disjunction.
+\begin{enumerate}
+\item Let \(C=\) the campfire is lit, \(M=\) the marshmallows melt.\par \(C \IMP M\). If the campfire is lit, then the marshmallows melt.\par \(\neg M \IMP \neg C\). If the marshmallows do not melt, then the campfire is not lit.\par \(\neg C \OR M\). Either the campfire is not lit, or the marshmallows melt.
+
+\item Let \(R=\) the comic is rare, \(W=\) the collector wants it.\par \(R \IMP W\). If the comic is rare, then the collector wants it.\par \(\neg W \IMP \neg R\). If the collector does not want it, then the comic is not rare.\par \(\neg R \OR W\). Either the comic is not rare, or the collector wants it.
+
+\item Let \(U=\) the app updates, \(L=\) the new level appears.\par \(U \IMP L\). If the app updates, then the new level appears.\par \(\neg L \IMP \neg U\). If the new level does not appear, then the app does not update.\par \(\neg U \OR L\). Either the app does not update, or the new level appears.
+
+\item Let \(C=\) the code is correct, \(U=\) the door unlocks.\par \(C \IMP U\). If the code is correct, then the door unlocks.\par \(\neg U \IMP \neg C\). If the door does not unlock, then the code is not correct.\par \(\neg C \OR U\). Either the code is not correct, or the door unlocks.
+
+\item Let \(B=\) the battery is charged, \(S=\) the robot starts.\par \(B \IMP S\). If the battery is charged, then the robot starts.\par \(\neg S \IMP \neg B\). If the robot does not start, then the battery is not charged.\par \(\neg B \OR S\). Either the battery is not charged, or the robot starts.
+
+\item Let \(W=\) the trick worked, \(C=\) the audience cheers.\par \(W \IMP C\). If the trick worked, then the audience cheers.\par \(\neg C \IMP \neg W\). If the audience does not cheer, then the trick did not work.\par \(\neg W \OR C\). Either the trick did not work, or the audience cheers.
+
+\item Let \(F=\) the homework is finished, \(G=\) the student may play games.\par \(F \IMP G\). If the homework is finished, then the student may play games.\par \(\neg G \IMP \neg F\). If the student may not play games, then the homework is not finished.\par \(\neg F \OR G\). Either the homework is not finished, or the student may play games.
+
+\item Let \(A=\) the map is accurate, \(H=\) the hikers reach camp.\par \(A \IMP H\). If the map is accurate, then the hikers reach camp.\par \(\neg H \IMP \neg A\). If the hikers do not reach camp, then the map is not accurate.\par \(\neg A \OR H\). Either the map is not accurate, or the hikers reach camp.
+
+\item Let \(S=\) the puzzle is solved, \(O=\) the treasure chest opens.\par \(S \IMP O\). If the puzzle is solved, then the treasure chest opens.\par \(\neg O \IMP \neg S\). If the treasure chest does not open, then the puzzle is not solved.\par \(\neg S \OR O\). Either the puzzle is not solved, or the treasure chest opens.
+
+\item Let \(E=\) the player enters the arena, \(G=\) the gate is open.\par \(E \IMP G\). If the player enters the arena, then the gate is open.\par \(\neg G \IMP \neg E\). If the gate is not open, then the player does not enter the arena.\par \(\neg E \OR G\). Either the player does not enter the arena, or the gate is open.
+\end{enumerate}
+
+\subsection*{Section 6 Answers}
+\begin{enumerate}
+\item The cake is not baked.
+\item Maya does not join debate.
+\item The robot does not hear the command.
+\item The badge is not real.
+\item The number is not divisible by 4.
+\item The door does not unlock.
+\item The team does not enter the tournament.
+\item The subscription is not active.
+\end{enumerate}
+
+\subsection*{Section 7 Answers}
+\begin{enumerate}
+\item If Nia studies the spells, then she earns a star.
+\item If the key is found, then the map appears.
+\item If the robot charges, then it cleans the room.
+\item If the rain stops, then the crowd cheers.
+\item If the puzzle is solved, then the treasure is found.
+\item If a number is divisible by 4, then it is not odd.
+\item If the club meets, then the permission slip is approved.
+\item If the battery is charged, then the camera records.
+\end{enumerate}
+
+\subsection*{Section 8 Answers}
+\begin{enumerate}
+\item The clue is in the mailbox.
+\item Ava plays guitar.
+\item The answer is 15.
+\item The robot turned right.
+\item The poster is red.
+\item The snack is carrots.
+\item The mystery box contains a coin.
+\item The class project is a poster.
+\end{enumerate}
+
+\newpage
+
+\end{document}
