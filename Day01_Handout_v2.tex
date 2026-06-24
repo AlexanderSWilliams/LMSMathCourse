@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, urlcolor=blue!50!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[enumerate,1]{label=\textbf{\arabic*.}, leftmargin=2.2em, itemsep=0.58em}
+\setlist[enumerate,2]{label=\textbf{\alph*)}, leftmargin=2em, itemsep=0.25em}
+\setlist[itemize]{leftmargin=1.7em, itemsep=0.25em}
+
+\newcommand{\blank}{\rule{1.1cm}{0.4pt}}
+\newcommand{\bigblank}{\rule{2.4cm}{0.4pt}}
+\newcommand{\symblank}{\rule{4.2cm}{0.4pt}}
+\newcommand{\ansline}{\rule{0.82\linewidth}{0.4pt}}
+\newcommand{\AND}{\mathbin{\&}}
+\newcommand{\OR}{\mathbin{\lor}}
+\newcommand{\IMP}{\mathbin{\Rightarrow}}
+\newcommand{\IFF}{\mathbin{\Leftrightarrow}}
+\newcommand{\NOT}{\neg}
+\newcommand{\xorform}[2]{\ensuremath{(#1 \lor #2)\ \&\ \neg(#1 \& #2)}}
+
+\newtcolorbox{examplebox}{
+  enhanced,
+  colback=blue!4,
+  colframe=blue!45!black,
+  title=Worked example,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\newtcolorbox{rulebox}[1]{
+  enhanced,
+  colback=green!4,
+  colframe=green!45!black,
+  title=#1,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\newtcolorbox{warningbox}[1]{
+  enhanced,
+  colback=yellow!8,
+  colframe=yellow!45!black,
+  title=#1,
+  fonttitle=\bfseries,
+  breakable
+}
+
+\title{Day 1 Handout: Logic Translation and Logical Conclusions}
+\author{Introductory Propositional Logic}
+\date{}
+
+\begin{document}
+\maketitle
+
+Name: \rule{7cm}{0.4pt} \hfill Date: \rule{4cm}{0.4pt}
+
+\begin{rulebox}{Symbols used in this worksheet}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+Symbol & Read as & Meaning \\
+\midrule
+\(\neg P\) & not \(P\) & \(P\) is false \\
+\(P \AND Q\) & \(P\) and \(Q\) & both are true \\
+\(P \OR Q\) & \(P\) or \(Q\) & at least one is true; maybe both \\
+\(P \IMP Q\) & if \(P\), then \(Q\) & whenever \(P\) is true, \(Q\) is true \\
+\(P \IFF Q\) & \(P\) iff \(Q\) & \(P\) and \(Q\) have the same truth value \\
+\bottomrule
+\end{tabular}
+\end{center}
+Unless a problem says ``but not both,'' the word ``or'' is inclusive: one or the other or both.
+\end{rulebox}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Variables and Translating English into Symbols}
+
+The first skill is to choose clear variables and then connect them with the correct logical symbols. A variable should stand for a complete statement that can be true or false.
+
+\subsection{Identify variable meanings from a symbolic equivalent}
+
+\textbf{Directions.} Each problem gives an English sentence and a symbolic equivalent. Identify what each variable means.
+
+\begin{examplebox}
+Sentence: If the puzzle is solved and the timer has not ended, then the door opens.\par
+Symbolic equivalent: \((S \AND \neg T) \IMP D\).\par
+Answer: \(S=\) the puzzle is solved. \(T=\) the timer has ended. \(D=\) the door opens.
+\end{examplebox}
+
+\begin{enumerate}
+\item Sentence: The robot is charged and the remote is working.\par Symbolic equivalent: \(C \AND W\).\par Answer: \ansline
+
+\item Sentence: If the card is red, then the machine gives a token.\par Symbolic equivalent: \(R \IMP T\).\par Answer: \ansline
+
+\item Sentence: The player enters the arena only if the gate is open.\par Symbolic equivalent: \(E \IMP G\).\par Answer: \ansline
+
+\item Sentence: The portal opens iff the two gems match.\par Symbolic equivalent: \(P \IFF M\).\par Answer: \ansline
+\end{enumerate}
+
+\subsection{Choose variables and fill in the symbolic form}
+
+\textbf{Directions.} Choose variables, define them, and fill in the symbolic form. There may be more than one reasonable choice of letters.
+
+\begin{examplebox}
+Sentence: The badge glows only if the puzzle is solved.\par
+Symbolic form: \(\blank \IMP \blank\).\par
+One answer: \(G \IMP S\), where \(G=\) the badge glows and \(S=\) the puzzle is solved.\par
+Reason: ``\(A\) only if \(B\)'' means \(A \IMP B\).
+\end{examplebox}
+
+\begin{enumerate}[resume]
+\item Sentence: The locker is open, but the book is gone.\par Symbolic form: \(\blank \AND \blank\).\par Answer: \ansline
+
+\item Sentence: The dragon is not asleep.\par Symbolic form: \(\neg \blank\).\par Answer: \ansline
+
+\item Sentence: If the code is correct, then the door unlocks.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The team wins provided that the final puzzle is solved.\par Symbolic form: \(\blank \IMP \blank\).\par Answer: \ansline
+
+\item Sentence: The robot moves iff the sensor works.\par Symbolic form: \(\blank \IFF \blank\).\par Answer: \ansline
+\end{enumerate}
+
+\subsection{Translate full English sentences into symbols}
+
+\textbf{Directions.} Translate each sentence into symbols and define your variables. Use one variable for each basic claim.
+
+\begin{rulebox}{Useful translation patterns}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+English form & Symbolic form \\
+\midrule
+\(A\) and \(B\) & \(A \AND B\) \\
+\(A\) or \(B\) & \(A \OR B\) \\
+not \(A\) & \(\neg A\) \\
+if \(A\), then \(B\) & \(A \IMP B\) \\
+\(A\) if \(B\) & \(B \IMP A\) \\
+\(A\) provided that \(B\) & \(B \IMP A\) \\
+\(A\) only if \(B\) & \(A \IMP B\) \\
+\(A\) is sufficient for \(B\) & \(A \IMP B\) \\
+\(A\) is necessary for \(B\) & \(B \IMP A\) \\
+\(A\) iff \(B\) & \(A \IFF B\) \\
+either \(A\) or \(B\), but not both & \((A \OR B) \AND \neg(A \AND B)\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{rulebox}
+
+\begin{warningbox}{Common direction mistake}
+\(A \IMP B\) does \textbf{not} usually mean \(B \IMP A\). For example, ``being a square is sufficient for being a rectangle'' means
+\[
+S \IMP R,
+\]
+not \(R \IMP S\).
+\end{warningbox}
+
+\begin{examplebox}
+Sentence: The player wins if the shield is strong and the timer has not ended.\par
+One answer: \((S \AND \neg T) \IMP W\), where \(S=\) the shield is strong, \(T=\) the timer has ended, and \(W=\) the player wins.\par
+Reason: ``\(W\) if \(S\) and not \(T\)'' means \((S \AND \neg T) \IMP W\).
+\end{examplebox}
+
+\begin{enumerate}[resume]
+\item The soup is spicy and the bread is warm.\par Answer: \ansline
+
+\item The kite flies, but the wind is weak.\par Answer: \ansline
+
+\item The backpack is not heavy or the walk is short.\par Answer: \ansline
+
+\item If the cloud is dark, then the picnic moves inside.\par Answer: \ansline
+
+\item The printer has paper provided that the drawer is full.\par Answer: \ansline
+
+\item The player gets a badge only if the quest is complete.\par Answer: \ansline
+
+\item The door unlocks if the code is correct.\par Answer: \ansline
+
+\item A charged battery is sufficient for the robot to start.\par Answer: \ansline
+
+\item A signed permission slip is necessary for the student to join the trip.\par Answer: \ansline
+
+\item The class watches a video iff the projector works.\par Answer: \ansline
+
+\item Either Zoe joins chess club or Zoe joins art club, but not both.\par Answer: \ansline
+
+\item The garden grows only if it rains and the soil is healthy.\par Answer: \ansline
+
+\item If the map is accurate or the guide returns, then the hikers reach camp.\par Answer: \ansline
+
+\item The game starts iff the referee arrives and the ball is ready.\par Answer: \ansline
+
+\item If the alarm does not ring, then the hallway is quiet or the office is empty.\par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Negation and Opposites}
+
+Negation means saying exactly when a statement is false. Be careful: the opposite of a compound statement is often not made by simply putting ``not'' in front of every word.
+
+\begin{rulebox}{Important negation patterns}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Statement & Negation \\
+\midrule
+\(P\) & \(\neg P\) \\
+\(\neg P\) & \(P\) \\
+\(P \AND Q\) & \(\neg P \OR \neg Q\) \\
+\(P \OR Q\) & \(\neg P \AND \neg Q\) \\
+\(P \IMP Q\) & \(P \AND \neg Q\) \\
+\(P \IFF Q\) & \(P \IFF \neg Q\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{rulebox}
+
+\begin{warningbox}{``Not both'' is not the same as ``neither/nor''}
+\[
+\text{not both }P\text{ and }Q \quad = \quad \neg(P \AND Q),
+\]
+which means at least one of them fails. But
+\[
+\text{neither }P\text{ nor }Q \quad = \quad \neg P \AND \neg Q,
+\]
+which means both fail.
+\end{warningbox}
+
+\begin{examplebox}
+Statement: The snack is popcorn and the drink is juice.\par
+Symbolic form: \(P \AND J\).\par
+Answer: The negation is \(\neg P \OR \neg J\). In English: The snack is not popcorn or the drink is not juice.\par
+Reason: To make an ``and'' statement false, at least one part must fail.
+\end{examplebox}
+
+\textbf{Directions.} First write the symbolic form of the statement. Then write a clear symbolic negation on the answer line.
+
+\begin{enumerate}
+\item Statement: The tablet is charged.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The puzzle is solved and the chest opens.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The clue is in the mailbox or the clue is under the rug.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The pencil is sharp and the eraser is clean.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: Neither the cave is bright nor the path is visible.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: It is not the case that both the cave is bright and the path is visible.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The game is not both fast and easy.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: If the player may enter, then the badge is glowing.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The light is on iff the switch is up.\par Symbolic form: \symblank\par Answer: \ansline
+
+\item Statement: The robot moves iff the alarm does not ring.\par Symbolic form: \symblank\par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section{Logical Conclusions}
+
+The final skill is to decide whether the premises have an obvious logical conclusion. Sometimes they do. Sometimes the correct answer is ``None.''
+
+\begin{rulebox}{Main valid conclusion patterns}
+In the patterns below, \(X\), \(Y\), and \(Z\) can be simple statements like \(P\), negated statements like \(\neg P\), or more complex statements like \((A \AND B)\).
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Rule & Premises & Conclusion \\
+\midrule
+Modus Ponens & \(X \IMP Y,\ X\) & \(Y\) \\
+Modus Tollens & \(X \IMP Y,\ \neg Y\) & \(\neg X\) \\
+Hypothetical Syllogism & \(X \IMP Y,\ Y \IMP Z\) & \(X \IMP Z\) \\
+Disjunctive Syllogism & \(X \OR Y,\ \neg X\) & \(Y\) \\
+Biconditional use & \(X \IFF Y\) & use both \(X \IMP Y\) and \(Y \IMP X\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{rulebox}
+
+\begin{warningbox}{Common no-conclusion patterns}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Name & Premises & Why there is no conclusion \\
+\midrule
+Affirming the consequent & \(X \IMP Y,\ Y\) & \(Y\) might be true for another reason \\
+Denying the antecedent & \(X \IMP Y,\ \neg X\) & \(Y\) might still be true for another reason \\
+Inclusive-or trap & \(X \OR Y,\ X\) & both \(X\) and \(Y\) might be true \\
+Unmatched premise & \(X \IMP Y,\ Z\) & \(Z\) does not connect to the conditional \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{warningbox}
+
+\begin{examplebox}
+Premise 1: If the badge is fake, then the scanner rejects it.\par
+Premise 2: The scanner does not reject it.\par
+Answer: Rule: Modus Tollens. Conclusion: The badge is not fake.\par
+Symbols: Let \(F=\) the badge is fake and \(R=\) the scanner rejects it. The premises are \(F \IMP R\) and \(\neg R\). Therefore \(\neg F\).
+\end{examplebox}
+
+\begin{examplebox}
+Premise 1: If a creature is a dragon, then it has scales.\par
+Premise 2: The creature has scales.\par
+Answer: Rule: None. Conclusion: No logical conclusion.\par
+Reason: This affirms the consequent. The creature might have scales for another reason.
+\end{examplebox}
+
+\begin{examplebox}
+Premise 1: The gate opens iff the rune glows.\par
+Premise 2: The gate does not open.\par
+Answer: Rule: Biconditional use. Conclusion: The rune does not glow.\par
+Symbols: Let \(G=\) the gate opens and \(R=\) the rune glows. Since \(G \IFF R\), the two statements have the same truth value. From \(\neg G\), conclude \(\neg R\).
+\end{examplebox}
+
+\begin{warningbox}{Treating complex statements as one variable}
+Sometimes a whole statement can be treated as one piece. For example, in
+\[
+(A \AND B) \IMP P,
+\]
+the condition \((A \AND B)\) is the single trigger for \(P\). If we also know \(A\) and \(B\), then we may combine them as \((A \AND B)\) and use Modus Ponens.
+\end{warningbox}
+
+\textbf{Directions.} For each problem, identify the rule if there is one, and write the natural English conclusion. If no conclusion follows, write ``Rule: None. Conclusion: No logical conclusion.''
+
+\begin{enumerate}
+\item Premise 1: If the ticket is gold, then the player enters the lounge.\par Premise 2: The ticket is gold.\par Answer: \ansline
+
+\item Premise 1: If the number is divisible by 4, then it is even.\par Premise 2: The number is even.\par Answer: \ansline
+
+\item Premise 1: If the creature is not friendly, then it does not wag its tail.\par Premise 2: The creature wags its tail.\par Answer: \ansline
+
+\item Premise 1: The clue is in the mailbox or the clue is under the rug.\par Premise 2: The clue is not in the mailbox.\par Answer: \ansline
+
+\item Premise 1: If the player gets the key, then the chest does not stay locked.\par Premise 2: If the chest does not stay locked, then the treasure is found.\par Answer: \ansline
+
+\item Premise 1: If the robot is charged, then it cleans the room.\par Premise 2: The robot is not charged.\par Answer: \ansline
+
+\item Premise 1: If the map is accurate and the compass works, then the hikers reach camp.\par Premise 2: The map is accurate.\par Premise 3: The compass works.\par Answer: \ansline
+
+\item Premise 1: The portal opens iff the crystals match.\par Premise 2: The portal opens.\par Answer: \ansline
+
+\item Premise 1: If the password is correct, then the door opens.\par Premise 2: The door does not open.\par Answer: \ansline
+
+\item Premise 1: The snack is popcorn or the snack is pretzels.\par Premise 2: The snack is popcorn.\par Answer: \ansline
+
+\item Premise 1: If the battery is charged, then the camera records.\par Premise 2: If the camera records, then the mystery is solved.\par Answer: \ansline
+
+\item Premise 1: If the snack is carrots, then the snack is healthy.\par Premise 2: The snack is healthy.\par Answer: \ansline
+
+\item Premise 1: The door is not locked or the window is not closed.\par Premise 2: The door is locked.\par Answer: \ansline
+
+\item Premise 1: The bracelet glows iff the spell is active.\par Premise 2: The bracelet does not glow.\par Answer: \ansline
+
+\item Premise 1: If the key is found, then the map appears.\par Premise 2: The robot turns left.\par Answer: \ansline
+
+\item Premise 1: If the robot is not charged, then it does not move.\par Premise 2: The robot is not charged.\par Answer: \ansline
+
+\item Premise 1: If the shield is active, then the player is not hit.\par Premise 2: The player is hit.\par Answer: \ansline
+
+\item Premise 1: If the campfire is not lit, then the marshmallows do not melt.\par Premise 2: The campfire is lit.\par Answer: \ansline
+
+\item Premise 1: Either the map is accurate and the compass works, or the guide returns.\par Premise 2: The guide does not return.\par Answer: \ansline
+
+\item Premise 1: If the bridge is open, then the team is not delayed.\par Premise 2: If the team is not delayed, then the team reaches the tournament.\par Answer: \ansline
+
+\item Premise 1: If the puzzle is not solved, then the chest does not open.\par Premise 2: The chest does not open.\par Answer: \ansline
+
+\item Premise 1: If the alarm does not ring, then the hallway stays quiet.\par Premise 2: The hallway does not stay quiet.\par Answer: \ansline
+
+\item Premise 1: If the player wears the cloak, then the guard does not see the player.\par Premise 2: The player does not wear the cloak.\par Answer: \ansline
+
+\item Premise 1: If the team solves both riddles, then it earns a badge.\par Premise 2: The team earns a badge.\par Answer: \ansline
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\section*{Answer Key}
+\addcontentsline{toc}{section}{Answer Key}
+
+Answers may vary in the choice of variable letters. The answers below show one reasonable choice.
+
+\subsection*{Section 1 Answers}
+\begin{enumerate}
+\item \(C=\) the robot is charged. \(W=\) the remote is working.
+\item \(R=\) the card is red. \(T=\) the machine gives a token.
+\item \(E=\) the player enters the arena. \(G=\) the gate is open.
+\item \(P=\) the portal opens. \(M=\) the two gems match.
+\item \(O \AND G\), where \(O=\) the locker is open and \(G=\) the book is gone.
+\item \(\neg A\), where \(A=\) the dragon is asleep.
+\item \(C \IMP U\), where \(C=\) the code is correct and \(U=\) the door unlocks.
+\item \(S \IMP W\), where \(S=\) the final puzzle is solved and \(W=\) the team wins.
+\item \(M \IFF S\), where \(M=\) the robot moves and \(S=\) the sensor works.
+\item \(S \AND W\), where \(S=\) the soup is spicy and \(W=\) the bread is warm.
+\item \(F \AND W\), where \(F=\) the kite flies and \(W=\) the wind is weak.
+\item \(\neg H \OR S\), where \(H=\) the backpack is heavy and \(S=\) the walk is short.
+\item \(D \IMP I\), where \(D=\) the cloud is dark and \(I=\) the picnic moves inside.
+\item \(F \IMP P\), where \(F=\) the drawer is full and \(P=\) the printer has paper.
+\item \(B \IMP Q\), where \(B=\) the player gets a badge and \(Q=\) the quest is complete.
+\item \(C \IMP U\), where \(C=\) the code is correct and \(U=\) the door unlocks.
+\item \(C \IMP S\), where \(C=\) the battery is charged and \(S=\) the robot starts.
+\item \(J \IMP S\), where \(S=\) the permission slip is signed and \(J=\) the student joins the trip.
+\item \(V \IFF P\), where \(V=\) the class watches a video and \(P=\) the projector works.
+\item \((C \OR A) \AND \neg(C \AND A)\), where \(C=\) Zoe joins chess club and \(A=\) Zoe joins art club.
+\item \(G \IMP (R \AND H)\), where \(G=\) the garden grows, \(R=\) it rains, and \(H=\) the soil is healthy.
+\item \((A \OR R) \IMP C\), where \(A=\) the map is accurate, \(R=\) the guide returns, and \(C=\) the hikers reach camp.
+\item \(S \IFF (R \AND B)\), where \(S=\) the game starts, \(R=\) the referee arrives, and \(B=\) the ball is ready.
+\item \(\neg A \IMP (Q \OR E)\), where \(A=\) the alarm rings, \(Q=\) the hallway is quiet, and \(E=\) the office is empty.
+\end{enumerate}
+
+\subsection*{Section 2 Answers}
+\begin{enumerate}
+\item Symbolic form: \(T\), where \(T=\) the tablet is charged. Answer: \(\neg T\).
+\item Symbolic form: \(P \AND C\), where \(P=\) the puzzle is solved and \(C=\) the chest opens. Answer: \(\neg P \OR \neg C\).
+\item Symbolic form: \(M \OR R\), where \(M=\) the clue is in the mailbox and \(R=\) the clue is under the rug. Answer: \(\neg M \AND \neg R\).
+\item Symbolic form: \(S \AND C\), where \(S=\) the pencil is sharp and \(C=\) the eraser is clean. Answer: \(\neg S \OR \neg C\).
+\item Symbolic form: \(\neg B \AND \neg V\), where \(B=\) the cave is bright and \(V=\) the path is visible. Answer: \(B \OR V\).
+\item Symbolic form: \(\neg(B \AND V)\), where \(B=\) the cave is bright and \(V=\) the path is visible. Answer: \(B \AND V\).
+\item Symbolic form: \(\neg(F \AND E)\), where \(F=\) the game is fast and \(E=\) the game is easy. Answer: \(F \AND E\).
+\item Symbolic form: \(E \IMP G\), where \(E=\) the player may enter and \(G=\) the badge is glowing. Answer: \(E \AND \neg G\).
+\item Symbolic form: \(L \IFF S\), where \(L=\) the light is on and \(S=\) the switch is up. Answer: \(L \IFF \neg S\).
+\item Symbolic form: \(M \IFF \neg R\), where \(M=\) the robot moves and \(R=\) the alarm rings. Answer: \(M \IFF R\).
+\end{enumerate}
+
+\subsection*{Section 3 Answers}
+\begin{enumerate}
+\item Rule: Modus Ponens. Conclusion: The player enters the lounge.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This affirms the consequent.
+\item Rule: Modus Tollens. Conclusion: The creature is friendly.
+\item Rule: Disjunctive Syllogism. Conclusion: The clue is under the rug.
+\item Rule: Hypothetical Syllogism. Conclusion: If the player gets the key, then the treasure is found.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This denies the antecedent.
+\item Rule: Combine the two facts, then Modus Ponens. Conclusion: The hikers reach camp.
+\item Rule: Biconditional use. Conclusion: The crystals match.
+\item Rule: Modus Tollens. Conclusion: The password is not correct.
+\item Rule: None. Conclusion: No logical conclusion. Reason: Inclusive-or allows both options to be true.
+\item Rule: Hypothetical Syllogism. Conclusion: If the battery is charged, then the mystery is solved.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This affirms the consequent.
+\item Rule: Disjunctive Syllogism. Conclusion: The window is not closed.
+\item Rule: Biconditional use. Conclusion: The spell is not active.
+\item Rule: None. Conclusion: No logical conclusion. Reason: The second premise does not connect to the conditional.
+\item Rule: Modus Ponens. Conclusion: The robot does not move.
+\item Rule: Modus Tollens. Conclusion: The shield is not active.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This denies the antecedent.
+\item Rule: Disjunctive Syllogism. Conclusion: The map is accurate and the compass works.
+\item Rule: Hypothetical Syllogism. Conclusion: If the bridge is open, then the team reaches the tournament.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This affirms the consequent.
+\item Rule: Modus Tollens. Conclusion: The alarm rings.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This denies the antecedent.
+\item Rule: None. Conclusion: No logical conclusion. Reason: This affirms the consequent.
+\end{enumerate}
+
+\end{document}
